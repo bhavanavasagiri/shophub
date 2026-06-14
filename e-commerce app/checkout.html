@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Checkout</title>
+
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="products-page">
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function Navbar() {
+  return (
+    <div className="navbar">
+      <h2 className="logo">ShopHub</h2>
+
+      <div className="nav-links">
+        <span onClick={() => window.location.href='index.html'}>Home</span>
+        <span onClick={() => window.location.href='products.html'}>Products</span>
+        <span onClick={() => window.location.href='cart.html'}>Cart</span>
+      </div>
+    </div>
+  );
+}
+
+
+function CheckoutPage() {
+
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  const total = cart.reduce((sum, item) => {
+    return sum + item.price * (item.qty || 1);
+  }, 0);
+
+  const [form, setForm] = React.useState({
+    name: "",
+    address: "",
+    phone: ""
+  });
+
+  const handleChange = (e) => {
+    setForm({...form, [e.target.name]: e.target.value});
+  };
+
+  const placeOrder = () => {
+
+    if (!form.name || !form.address || !form.phone) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    const orderId = "ORD" + Math.floor(Math.random() * 100000);
+
+    localStorage.setItem("order", JSON.stringify({
+      id: orderId,
+      items: cart,
+      total: total
+    }));
+
+    localStorage.removeItem("cart");
+
+    window.location.href = "order.html";
+  };
+
+  return (
+    <div className="checkout-container">
+
+      {/* ORDER SUMMARY */}
+      <div className="summary">
+        <h2>Order Summary</h2>
+
+        {cart.map((item, i) => (
+          <div key={i} className="summary-item">
+            <p>{item.title} x {item.qty || 1}</p>
+            <p>${item.price}</p>
+          </div>
+        ))}
+
+        <h3>Total: ${total}</h3>
+      </div>
+
+      {/* FORM */}
+      <div className="form">
+        <h2>Shipping Info</h2>
+
+        <input 
+          type="text" 
+          name="name" 
+          placeholder="Full Name"
+          onChange={handleChange}
+        />
+
+        <input 
+          type="text" 
+          name="address" 
+          placeholder="Address"
+          onChange={handleChange}
+        />
+
+        <input 
+          type="text" 
+          name="phone" 
+          placeholder="Phone"
+          onChange={handleChange}
+        />
+
+        <button className="place-order-btn" onClick={placeOrder}>
+        Place Order
+      </button>
+      </div>
+
+    </div>
+  );
+}
+
+
+function App() {
+  return (
+    <>
+      <Navbar />
+      <CheckoutPage />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ShopHub</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+</head>
+
+<body class="home-page">
+  <div id="root"></div>
+
+  <script type="text/babel">
+
+    function Navbar() {
+      return (
+        <div className="navbar">
+          <h2 className="logo">ShopHub</h2>
+
+          <input className="search" placeholder="Search products..." onClick={() => window.location.href='search.html'}/>
+
+          <div className="nav-links">
+            <span onClick={() => window.location.href='products.html'}>Products</span>
+            <span onClick={() => window.location.href='about.html'}>About</span>
+            <span onClick={() => window.location.href='contact.html'}>Contact</span>
+            <span onClick={() => window.location.href='cart.html'}>Cart</span>
+          </div>
+        </div>
+      );
+    }
+
+    function Hero() {
+      return (
+        <div className="hero">
+          <h1>Discover Your Style</h1>
+          <p>Shop trending products now</p>
+        </div>
+      );
+    }
+
+    function ProductCard({ id, title, image}) {
+      return (
+        <div className="card" onClick={() => window.location.href = `product.html?id=${id}`}>
+          <img src={image} />
+          <h3>{title}</h3>
+          <button>Add to Cart</button>
+        </div>
+      );
+    }
+
+    function Products() {
+      const items = [
+        {title: "Home Essentials", image: "box1.jpg"},
+        {title: "Cleaning Tools", image: "box2.jpg"},
+        {title: "Toys", image: "box3.jpg"},
+        {title: "Gaming", image: "box4.jpg"},
+      ];
+
+      return (
+        <div className="products">
+          {items.map((item, i) => (
+            <ProductCard key={i} {...item} />
+          ))}
+        </div>
+      );
+    }
+
+    function Slider() {
+  const slides = [
+    { img: "slide1.jpeg", text: "Big Sale 50% OFF" },
+    { img: "slide2.jpeg", text: "Latest Fashion Trends" },
+    { img: "slide3.jpeg", text: "Gaming Deals Live" }
+  ];
+
+  const [index, setIndex] = React.useState(0);
+
+  React.useEffect(() => {
+    const interval = setInterval(() => {
+      setIndex((prev) => (prev + 1) % slides.length);
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="slider">
+      <img src={slides[index].img} className="slider-img" />
+      <h2 className="slider-text">{slides[index].text}</h2>
+    </div>
+  );
+}
+
+function Categories() {
+  const cats = [
+    {name: "Electronics", img: "box5.jpg"},
+    {name: "Fashion", img: "box6.jpg"},
+    {name: "Home", img: "box7.jpg"},
+    {name: "Beauty", img: "box8.jpg"}
+  ];
+
+  return (
+    <div className="categories">
+      <h2>Shop by Category</h2>
+      <div className="cat-grid">
+        {cats.map((c, i) => (
+          <div key={i} className="cat-card" onClick={() => 
+    window.location.href = `category.html?category=${c.name.toLowerCase()}`
+  }>
+            <img src={c.img} />
+            <p>{c.name}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+function LatestProducts() {
+  const items = [
+  { id: "7", title: "BedRoom", image: "box1.jpg" },
+  { id: "8", title: "Home", image: "box2.jpg" },
+  { id: "9", title: "Toys", image: "box3.jpg" },
+  { id: "10", title: "Gaming", image: "box4.jpg" },
+];
+
+  return (
+    <div className="latest-container">   {/* 👈 NEW WRAPPER */}
+      <h2>Latest Products</h2>
+
+      <div className="products">
+        {items.map((item, i) => (
+          <ProductCard key={i} {...item} />
+        ))}
+      </div>
+    </div>
+  );
+}
+function Features() {
+  return (
+    <div className="features">
+      <div>🚚 Free Delivery</div>
+      <div>💳 Secure Payment</div>
+      <div>⭐ Quality Products</div>
+      <div>🔄 Easy Returns</div>
+    </div>
+  );
+}
+function ScrollTop() {
+  return (
+    <button className="scroll-top" onClick={() => window.scrollTo({top:0, behavior:'smooth'})}>
+      ↑
+    </button>
+  );
+}
+function Footer() {
+  return (
+    <div className="footer">
+      <h3>ShopHub</h3>
+      <p>© 2026 All Rights Reserved</p>
+    </div>
+  );
+}
+function App() {
+  return (
+    <>
+      <video autoPlay loop muted className="bg-video">
+        <source src="hero.mp4" type="video/mp4" />
+      </video>
+
+      <Navbar />
+      <Hero />
+      <Slider />
+      <Categories />
+      <LatestProducts />
+      <Features />
+      <Footer />
+      <ScrollTop />
+    </>
+  );
+}
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>

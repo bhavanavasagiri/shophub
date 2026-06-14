@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Category</title>
+
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="products-page">
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+/* NAVBAR */
+function Navbar() {
+  return (
+    <div className="navbar">
+      <h2 className="logo">ShopHub</h2>
+
+      <input className="search" placeholder="Search..." />
+
+      <div className="nav-links">
+        <span onClick={() => window.location.href='index.html'}>Home</span>
+        <span onClick={() => window.location.href='products.html'}>Products</span>
+      </div>
+    </div>
+  );
+}
+
+/* GET CATEGORY FROM URL */
+const params = new URLSearchParams(window.location.search);
+const categoryName = params.get("category");
+
+/* PRODUCTS DATA */
+const productsData = [
+{ id: "1", title: "Laptop", category:"electronics", image: "p1.jpeg", description: "High performance laptop",price: 800},
+  { id: "2", title: "Shoes", category:"fashion", image: "p2.jpeg", description: "Comfortable shoes", price: 50},
+  { id: "3", title: "Lipstick", category:"beauty", image: "p3.jpeg", description: "Long lasting lipstick",price: 20 },
+  { id: "4", title: "Headphones", category:"electronics", image: "p4.jpeg", description: "Noise cancelling headphones", price: 120 },
+  { id: "5", title: "Watch", category:"fashion", image: "p5.jpeg", description: "Stylish wrist watch with premium design",price: 150 },
+  { id: "6", title: "Perfume", category:"beauty", image: "p6.jpeg", description: "Long lasting fragrance for daily use",price: 90 },
+  { id: "7", title: "Bedroom Set", category: "home", image: "box1.jpg", description: "Bedroom essentials", price: 300 },
+  { id: "8", title: "Home Essentials", category: "home", image: "box2.jpg", description: "Home products", price: 150 },
+  { id: "9", title: "Toys Collection", category: "home", image: "box3.jpg", description: "Kids toys", price: 80 },
+  { id: "10", title: "Gaming Setup", category: "electronics", image: "box4.jpg", description: "Gaming accessories", price: 500 }
+];
+
+/* FILTER PRODUCTS */
+const filtered = productsData.filter(
+  item => item.category === categoryName
+);
+
+/* PAGE */
+function CategoryPage() {
+
+  if (!categoryName) {
+    return <h2 style={{color:"white"}}>No category selected</h2>;
+  }
+
+  return (
+    <div className="category-page">
+
+      <h1 className="category-title">
+        {categoryName.toUpperCase()}
+      </h1>
+
+      <div className="products-grid">
+        {filtered.map((item, i) => (
+          <div 
+            className="card" 
+            key={i}
+            onClick={() => window.location.href=`product.html?id=${item.id}`}
+          >
+            <img src={item.image} />
+            <h4>{item.title}</h4>
+            <p>{item.description}</p>
+            <p>${item.price}</p>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  );
+}
+
+/* APP */
+function App() {
+  return (
+    <>
+      <Navbar />
+      <CategoryPage />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+
+</body>
+</html>

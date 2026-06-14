@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search</title>
+
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="products-page">
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function Navbar() {
+  return (
+    <div className="navbar">
+      <h2 className="logo">ShopHub</h2>
+
+      <div className="nav-links">
+        <span onClick={() => window.location.href='index.html'}>Home</span>
+        <span onClick={() => window.location.href='products.html'}>Products</span>
+        <span onClick={() => window.location.href='contact.html'}>Contact</span>
+      </div>
+    </div>
+  );
+}
+
+function SearchPage() {
+
+  const allProducts = [
+    { id:6 ,title: "Perfume", price: 90, image: "p6.jpeg" },
+    { id:5, title: "Watch", price: 150, image: "p5.jpeg" },
+    { id:4, title: "Headphones", price: 120, image: "p4.jpeg" },
+    { id:1, title: "Gaming Laptop", price: 900, image: "p1.jpeg" },
+    { id:3, title: "Lipstick", price: 40, image: "p3.jpeg" },
+    { id:2, title: "Shoes", price: 70, image: "p2.jpeg" },
+    { id:7, title: "BedRoom Set", price:300 , image:"box1.jpg"},
+    { id:8, title: "Home Essentials", price: 150 , image:"box2.jpg"},
+    { id:9, title: "Toys Collection", price:80 , image:"box3.jpg"},
+    { id:10, title: "Gaming Setup", price:500 , image:"box4.jpg"}
+  ];
+
+  const [query, setQuery] = React.useState("");
+
+  const goToProduct = (product) => {
+  localStorage.setItem("selectedProduct", JSON.stringify(product));
+  window.location.href = "product.html?id=" + product.id;
+    };
+
+  const filtered = allProducts.filter(p =>
+    p.title.toLowerCase().includes(query.toLowerCase())
+  );
+
+  return (
+    <div className="search-container">
+
+      {/* SEARCH BAR */}
+      <input
+        type="text"
+        placeholder="Search products..."
+        className="search-input"
+        onChange={(e) => setQuery(e.target.value)}
+      />
+
+      {/* RESULTS */}
+      <div className="products">
+
+        {filtered.length === 0 ? (
+          <p>No products found</p>
+        ) : (
+          filtered.map((p, i) => (
+            <div key={i} className="card" onClick={() => goToProduct(p)}>
+              <img src={p.image} />
+              <h3>{p.title}</h3>
+              <p>${p.price}</p>
+            </div>
+          ))
+        )}
+
+      </div>
+
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <Navbar />
+      <SearchPage />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+
+</body>
+</html>

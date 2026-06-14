@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>About Us</title>
+
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="about-page">
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function Navbar() {
+  return (
+    <div className="navbar">
+      <h2 className="logo">ShopHub</h2>
+
+      <div className="nav-links">
+        <span onClick={() => window.location.href='index.html'}>Home</span>
+        <span onClick={() => window.location.href='products.html'}>Products</span>
+        <span onClick={() => window.location.href='cart.html'}>Cart</span>
+      </div>
+    </div>
+  );
+}
+
+/* ABOUT CONTENT */
+function About() {
+  return (
+    <div className="about-container">
+
+      {/* SECTION 1 - INTRO */}
+      <div className="about-section">
+        <img src="about1.jpeg" />
+        <div>
+          <h2>Who We Are</h2>
+          <p>
+            ShopHub is your one-stop destination for fashion, electronics, 
+            home essentials and more. We aim to deliver quality products 
+            with the best user experience.
+          </p>
+        </div>
+      </div>
+
+      {/* SECTION 2 - FEATURES */}
+      <h2 className="section-title">Our Features</h2>
+
+      <div className="features about-features">
+        <div>🚚 Fast Delivery</div>
+        <div>💳 Secure Payment</div>
+        <div>⭐ Quality Products</div>
+        <div>📞 24/7 Support</div>
+      </div>
+
+      {/* SECTION 3 - TESTIMONIALS */}
+      <h2 className="section-title">What Our Customers Say</h2>
+
+      <div className="testimonials">
+        <div className="testimonial">
+          <p>"Amazing experience! Fast delivery and great quality."</p>
+          <h4>- Priya</h4>
+        </div>
+
+        <div className="testimonial">
+          <p>"Best online store I’ve used. Highly recommend!"</p>
+          <h4>- Rahul</h4>
+        </div>
+
+        <div className="testimonial">
+          <p>"User-friendly and smooth checkout process."</p>
+          <h4>- Sneha</h4>
+        </div>
+      </div>
+
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <Navbar />
+      <About />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+
+</body>
+</html>

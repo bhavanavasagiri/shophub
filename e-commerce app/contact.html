@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact Us</title>
+
+  <!-- React -->
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="contact-page">
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function Navbar() {
+  return (
+    <div className="navbar">
+      <h2 className="logo">ShopHub</h2>
+      <div className="nav-links">
+        <span onClick={() => window.location.href='index.html'}>Home</span>
+        <span onClick={() => window.location.href='products.html'}>Products</span>
+        <span onClick={() => window.location.href='about.html'}>About</span>
+      </div>
+    </div>
+  );
+}
+
+function Contact() {
+
+  React.useEffect(() => {
+    $("#contactForm").submit(function(e) {
+      e.preventDefault();
+
+      let name = $("#name").val();
+      let email = $("#email").val();
+      let message = $("#message").val();
+
+      if (name === "" || email === "" || message === "") {
+        alert("Please fill all fields");
+        return;
+      }
+
+      if (!email.includes("@")) {
+        alert("Enter valid email");
+        return;
+      }
+
+      alert("Message sent successfully!");
+      $("#contactForm")[0].reset();
+    });
+  }, []);
+
+  return (
+    <div className="contact-container">
+
+      {/* CONTACT INFO */}
+      <div className="contact-info">
+        <h2>Contact Info</h2>
+        <p>📍 Kurnool, India</p>
+        <p>📧 support@shophub.com</p>
+        <p>📞 +91 98765 43210</p>
+      </div>
+
+      {/* FORM */}
+      <form id="contactForm" className="contact-form">
+
+        <h2>Send Message</h2>
+
+        <input type="text" id="name" placeholder="Your Name" />
+        <input type="email" id="email" placeholder="Your Email" />
+        <textarea id="message" placeholder="Your Message"></textarea>
+
+        <button type="submit">Submit</button>
+
+      </form>
+
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <Navbar />
+      <Contact />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+
+</body>
+</html>

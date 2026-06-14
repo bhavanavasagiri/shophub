@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Products</title>
+
+  <!-- React CDN -->
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="products-page">
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+
+function Navbar() {
+      return (
+        <div className="navbar">
+          <h2 className="logo">ShopHub</h2>
+
+          <input className="search" placeholder="Search products..." />
+
+          <div className="nav-links">
+            <span>Products</span>
+            <span onClick={() => window.location.href='cart.html'}>Cart</span>
+          </div>
+        </div>
+      );
+    }
+
+
+/* PRODUCT DATA */
+const productsData = [
+  { id: 1, title: "Laptop", category: "electronics", price: 800, image: "p1.jpeg" },
+  { id: 2, title: "Shoes", category: "fashion", price: 50, image: "p2.jpeg" },
+  { id: 3, title: "Lipstick", category: "beauty", price: 20, image: "p3.jpeg" },
+  { id: 4, title: "Headphones", category: "electronics", price: 120, image: "p4.jpeg" },
+  { id: 5, title: "Watch", category: "fashion", price: 150, image: "p5.jpeg" },
+  { id: 6, title: "Perfume", category: "beauty", price: 90, image: "p6.jpeg" },
+];
+
+
+/* PRODUCTS PAGE */
+function ProductsPage() {
+
+  const [category, setCategory] = React.useState("all");
+  const [priceRange, setPriceRange] = React.useState("all");
+
+  const filteredProducts = productsData.filter(product => {
+
+    const categoryMatch =
+      category === "all" || product.category === category;
+
+    const priceMatch =
+      priceRange === "all" ||
+      (priceRange === "low" && product.price < 50) ||
+      (priceRange === "mid" && product.price >= 50 && product.price <= 200) ||
+      (priceRange === "high" && product.price > 200);
+
+    return categoryMatch && priceMatch;
+  });
+
+  return (
+    <div className="products-page">
+
+      {/* FILTERS */}
+      <div className="filters">
+        <h3>Category</h3>
+        <button onClick={() => setCategory("all")}>All</button>
+        <button onClick={() => setCategory("electronics")}>Electronics</button>
+        <button onClick={() => setCategory("fashion")}>Fashion</button>
+        <button onClick={() => setCategory("beauty")}>Beauty</button>
+
+        <h3>Price</h3>
+        <button onClick={() => setPriceRange("all")}>All</button>
+        <button onClick={() => setPriceRange("low")}>Below $50</button>
+        <button onClick={() => setPriceRange("mid")}>$50 - $200</button>
+        <button onClick={() => setPriceRange("high")}>Above $200</button>
+      </div>
+
+      {/* PRODUCTS */}
+      <div className="products-grid">
+        {filteredProducts.map(product => (
+          <div className="card" key={product.id} onClick={() => 
+    window.location.href = `product.html?id=${product.id}`
+  }>
+            <img src={product.image} />
+            <h4>{product.title}</h4>
+            <p>${product.price}</p>
+            <button>Add to Cart</button>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  );
+}
+
+
+/* APP */
+function App() {
+  return (
+    <>
+      <Navbar />
+      <ProductsPage />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+
+</body>
+</html>

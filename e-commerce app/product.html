@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product Details</title>
+
+  <!-- React CDN -->
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+  <!-- SAME CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="products-page">
+
+<div id="root"></div>
+
+<script type="text/babel">
+const params = new URLSearchParams(window.location.search);
+const productId = params.get("id");
+/* NAVBAR (same as before) */
+function Navbar() {
+  return (
+    <div className="navbar">
+      <h2 className="logo">ShopHub</h2>
+
+      <input className="search" placeholder="Search..." />
+
+      <div className="nav-links">
+        <span onClick={() => window.location.href='index.html'}>Home</span>
+        <span onClick={() => window.location.href='products.html'}>Products</span>
+      </div>
+    </div>
+  );
+}
+
+
+/* SAMPLE PRODUCT */
+const productsData = [
+  { id: "1", title: "Laptop", price: 800, image: "p1.jpeg", description: "High performance laptop", rating: 4.5 },
+  { id: "2", title: "Shoes", price: 50, image: "p2.jpeg", description: "Comfortable shoes", rating: 4.2 },
+  { id: "3", title: "Lipstick", price: 20, image: "p3.jpeg", description: "Long lasting lipstick", rating: 4.0 },
+  { id: "4", title: "Headphones", price: 120, image: "p4.jpeg", description: "Noise cancelling headphones", rating: 4.6 },
+  { id: "5", title: "Watch", price: 150, image: "p5.jpeg", description: "Stylish wrist watch with premium design", rating: 4.3 },
+  { id: "6", title: "Perfume", price: 90, image: "p6.jpeg", description: "Long lasting fragrance for daily use", rating: 4.4 },
+  { id: "7", title: "Bedroom Set", price: 300, image: "box1.jpg", description: "Complete bedroom essentials including bed sheets and decor", rating: 4.3 },
+  { id: "8", title: "Home Essentials", price: 150, image: "box2.jpg", description: "Daily home utility products for a comfortable lifestyle", rating: 4.2 },
+  { id: "9", title: "Toys Collection", price: 80, image: "box3.jpg", description: "Fun and safe toys for kids of all ages", rating: 4.4 },
+  { id: "10", title: "Gaming Setup", price: 500, image: "box4.jpg",  description: "Gaming accessories and setup for an immersive experience", rating: 4.6 }
+];
+
+const product = productsData.find(p => p.id === productId);
+/* RELATED PRODUCTS */
+const related = [
+  { title: "Headphones", image: "p4.jpeg", price: 120 },
+  { title: "Gaming Mouse", image: "p7.jpeg", price: 40 },
+  { title: "Keyboard", image: "p8.jpeg", price: 60 },
+];
+
+
+/* PRODUCT PAGE */
+function ProductPage() {
+  return (
+    <div className="product-container">
+
+      {/* LEFT IMAGE */}
+      <div className="product-image">
+        <img src={product.image} />
+      </div>
+
+      {/* RIGHT DETAILS */}
+      <div className="product-details">
+        <h1>{product.title}</h1>
+
+        <p className="price">${product.price}</p>
+
+        <p className="rating">⭐ {product.rating} / 5</p>
+
+        <p className="desc">{product.description}</p>
+
+        <button className="add-btn" onClick={() => {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push(product);
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert("Added to cart!");
+  }}>Add to Cart</button>
+      </div>
+
+    </div>
+  );
+}
+
+
+/* RELATED SECTION */
+function RelatedProducts() {
+  return (
+    <div className="related">
+      <h2>Related Products</h2>
+
+      <div className="products-grid">
+        {related.map((item, i) => (
+          <div className="card" key={i}>
+            <img src={item.image} />
+            <h4>{item.title}</h4>
+            <p>${item.price}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+
+/* APP */
+function App() {
+  return (
+    <>
+      <Navbar />
+      <ProductPage />
+      <RelatedProducts />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+
+</body>
+</html>
